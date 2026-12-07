@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Auto Buguia – Oficina multimarcas e GPL em Famalicão</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#F4F5F6;--surf:#fff;--ink:#16191D;--mute:#59616B;--line:#D5D9DE;--red:#E5391B;--blue:#1E6BFF;--blueink:#0A2F78;--bluebg:#E6EEFF;--dk:#16191D;--f:"Archivo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1114;--surf:#1A1E23;--ink:#EEF0F2;--mute:#9BA3AC;--line:#2C3239;--bluebg:#0F2147;--blueink:#CFE0FF}}
+:root[data-theme="dark"]{--bg:#0F1114;--surf:#1A1E23;--ink:#EEF0F2;--mute:#9BA3AC;--line:#2C3239;--bluebg:#0F2147;--blueink:#CFE0FF}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--f)}
+a{color:inherit}h1,h2,h3{margin:0;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+h1{font-size:clamp(40px,8vw,76px)}h2{font-size:clamp(28px,4.5vw,42px);margin-bottom:12px}h3{font-size:20px;margin-bottom:4px}
+p{margin:0 0 12px;max-width:62ch}.w{max-width:1080px;margin:0 auto;padding:0 20px}.mu{color:var(--mute)}
+.btn{display:inline-block;padding:13px 20px;border-radius:4px;font:600 16px var(--f);text-decoration:none;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.btn.r{background:var(--red);border-color:var(--red);color:#fff}.btn.l{border-color:#fff;color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--dk);color:#fff}
+header .w{display:flex;align-items:center;gap:18px;height:68px}
+.logo{font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:9px;margin-right:auto;letter-spacing:-.02em}
+.logo i{width:12px;height:26px;background:var(--red);transform:skewX(-16deg)}
+nav{display:flex;align-items:center;gap:22px;font-weight:600;font-size:15px}
+nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}nav a.on,nav a:hover{border-color:var(--red)}
+.dd{position:relative}.dd>div{display:none;position:absolute;top:100%;left:-12px;background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px;min-width:220px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.dd:hover>div,.dd:focus-within>div{display:block}.dd>div a{display:block;padding:8px 10px;border:0}.dd>div a:hover{background:var(--bg)}
+#bg{display:none;background:none;border:2px solid #fff;color:#fff;border-radius:4px;padding:6px 10px;font:600 15px var(--f)}
+.hero{background:var(--dk);color:#fff;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;right:-8%;top:0;bottom:0;width:30%;background:var(--red);transform:skewX(-16deg);opacity:.9;z-index:0}
+.hero .w{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr 1fr;gap:36px;padding-top:56px;padding-bottom:64px;align-items:center}
+.hero p.lead{font-size:20px;color:#C9CED4;margin:16px 0 22px}.cta{display:flex;gap:12px;flex-wrap:wrap}
+.clu{background:#0C0E10;border:2px solid #3A424B;border-radius:14px;padding:18px}.clu h3{font-size:18px;margin-bottom:12px}
+.lights{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lights button{aspect-ratio:1;border-radius:50%;border:2px solid #F5A524;background:#1B1710;color:#F5A524;font:600 13px var(--f);cursor:pointer}
+.lights button.on{background:#F5A524;color:#16191D}.lights button.rd{border-color:#FF5A3C;color:#FF5A3C;background:#1F120E}.lights button.rd.on{background:#FF5A3C;color:#16191D}
+#lt{margin-top:14px;font-size:15px;color:#DDE1E5;min-height:92px}
+.pg{padding:56px 0}.pg.alt{background:var(--surf);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.card{background:var(--surf);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:4px;padding:18px}
+.card p{margin:0;color:var(--mute);font-size:16px}.card a{font-weight:600;display:inline-block;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px;counter-reset:s}
+.steps div{counter-increment:s;border-left:3px solid var(--red);padding-left:14px}.steps div::before{content:counter(s);font-weight:800;font-size:30px;color:var(--red);display:block}
+.band{background:var(--red);color:#fff;padding:36px 0}.band .w{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.gpl{background:var(--bluebg);color:var(--blueink);border-block:3px solid var(--blue)}.gpl h2{color:var(--blueink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+ul.k{padding-left:20px;margin:12px 0}ul.k li{margin-bottom:6px}
+.calc{background:var(--surf);color:var(--ink);border:2px solid var(--blue);border-radius:6px;padding:20px}
+.calc label,.fm label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:10px}
+input,select,textarea{width:100%;margin-top:4px;padding:10px;font:400 16px var(--f);border:1.5px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.res{border-top:2px solid var(--ink);padding-top:10px}.res div{display:flex;justify-content:space-between}
+.big{display:block;font-weight:800;font-size:34px;letter-spacing:-.02em;color:#0E8A55;margin:6px 0}.note{font-size:13px;color:var(--mute)}
+details{border-top:1px solid var(--line);padding:12px 0}details summary{font-weight:600;cursor:pointer}details p{margin:8px 0 0;color:var(--mute)}
+.ph{background:#FFD84D;color:#16191D;padding:0 4px;border-radius:2px;font-weight:600}
+dl{margin:0}dt{font-weight:600;margin-top:12px}dd{margin:0;color:var(--mute)}
+footer{background:var(--dk);color:#C9CED4;padding:36px 0 96px;font-size:15px}footer .w{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}footer a{display:block;margin-bottom:6px;text-decoration:none}footer a:hover{color:#fff}footer b{color:#fff}
+#fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;background:#1FA855;color:#fff;border:0;border-radius:999px;padding:14px 18px;font:600 16px var(--f);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}
+#bot{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:min(360px,calc(100vw - 32px));height:min(500px,calc(100% - 32px));background:var(--surf);color:var(--ink);border:2px solid var(--ink);border-radius:10px;display:none;flex-direction:column;overflow:hidden}
+#bot.open{display:flex}.bh{background:#1FA855;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;font-weight:600}.bh button{background:none;border:0;color:#fff;font-size:24px;cursor:pointer;line-height:1}
+#msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.m{max-width:85%;padding:8px 11px;border-radius:10px;font-size:15px;line-height:1.4}.m.b{background:var(--surf);border:1px solid var(--line);align-self:flex-start}.m.u{background:#D6F5DF;color:#0F2A1A;align-self:flex-end}
+#qr{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-top:1px solid var(--line)}#qr button,#qr a{font:600 14px var(--f);padding:8px 12px;border:1.5px solid #1FA855;color:var(--ink);background:var(--surf);border-radius:999px;cursor:pointer;text-decoration:none}#qr a{background:#1FA855;color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.chips button{font:600 14px var(--f);padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:none;color:var(--ink);cursor:pointer}.chips button.on{background:var(--ink);color:var(--bg)}.car h3{margin-bottom:2px}.car .pr{font-weight:800;font-size:24px;margin:8px 0}.car .sp{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.car .sp span{font-size:13px;background:var(--bg);border:1px solid var(--line);padding:2px 8px;border-radius:999px}.car .sp span.g{background:var(--bluebg);color:var(--blueink);border-color:var(--blue)}.car .btn{margin-top:8px;padding:9px 14px;font-size:15px}
+.im{margin:0 0 16px;position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--bg)}.im>svg,.im>img{position:absolute;inset:0;width:100%;height:100%}.im>svg{padding:6% 8%}.im>img{object-fit:cover}
+.bars{margin:4px 0 12px}.bars div{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}.bars span{width:62px;color:var(--mute)}.bars i{display:block;height:16px;border-radius:3px;width:0;transition:width .5s}
+.why .card{border-top-color:var(--blue)}.bd{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;margin-bottom:10px}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.bars i{transition:none}}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{display:grid;place-items:center;width:46px;height:46px;border-radius:10px;background:var(--red);color:#fff;margin-bottom:12px}
+.sv .card{position:relative;transition:transform .2s,box-shadow .2s}.sv .card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.sv .card.g{border-top-color:var(--blue);background:var(--bluebg)}.sv .card.g .ib{background:var(--blue)}.sv .card.g p{color:var(--blueink)}.sv .card.g a{color:var(--blueink)}
+.tg{position:absolute;top:14px;right:14px;font-size:12px;font-weight:800;background:var(--blue);color:#fff;padding:2px 8px;border-radius:999px}
+.sv .card.hl{outline:3px solid var(--blue);outline-offset:2px}
+nav a[data-n=gpl]{color:#7DB2FF}
+.dd:hover>div,.dd:focus-within>div{display:grid;grid-template-columns:1fr 1fr;min-width:460px}.dd>div a{display:flex;align-items:center;gap:10px;border-radius:4px}.dd>div a .ic{color:var(--red)}
+.lights button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;padding:0}.lights .ic{width:30px;height:30px}
+.lights button.on{animation:pl .9s ease-out 2}@keyframes pl{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+@media(prefers-reduced-motion:reduce){.lights button.on{animation:none}}
+#lt{min-height:128px}#lt p{margin:6px 0 10px;color:#DDE1E5}#lt .btn{padding:9px 14px;font-size:15px}
+.chip{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:6px;color:#16191D}.cr{background:#FF5A3C}.ca{background:#F5A524}
+@media(max-width:820px){#bg{display:block}nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--dk);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 16px}nav.open{display:flex}nav a{padding:12px 0}
+.dd>div{display:block;position:static;background:none;border:0;box-shadow:none;color:#C9CED4;padding:0 0 0 14px}.hero::after{display:none}
+.hero .w,.two,.grid,.steps,footer .w{grid-template-columns:1fr}}
+@media(max-width:820px){.dd:hover>div,.dd:focus-within>div{display:block;min-width:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="car" viewBox="0 0 320 180"><path d="M8 156h304" stroke="currentColor" opacity=".25" stroke-width="3"/><path fill="currentColor" d="M26 128V104q0-10 12-12l44-6 28-30q6-6 14-6h74q9 0 15 6l30 30 36 6q12 2 12 12v24z"/><path fill="var(--bg)" opacity=".9" d="M120 58 98 86h68V58zM174 58v28h62l-26-28z"/><circle cx="84" cy="130" r="24" fill="#16191D"/><circle cx="84" cy="130" r="10" fill="#9BA3AC"/><circle cx="236" cy="130" r="24" fill="#16191D"/><circle cx="236" cy="130" r="10" fill="#9BA3AC"/></symbol><symbol id="i-mec" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.5 17.2a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.1-5.4l-2.4 2.4-2.2-.5-.5-2.2z"/></symbol><symbol id="i-dia" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M6 11h3l2-4 3 7 2-3h2M9 20h6"/></symbol><symbol id="i-gpl" viewBox="0 0 24 24"><path d="M12 3c1 4-4 6-4 11a4 4 0 0 0 8 0c0-3-2-4-2-7-1 1-1.5 2-2 3-.5-2 0-5 0-7z"/></symbol><symbol id="i-gas" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1"/></symbol><symbol id="i-pn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/></symbol><symbol id="i-cx" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol><symbol id="i-cha" viewBox="0 0 24 24"><rect x="4" y="4" width="14" height="5" rx="1"/><path d="M18 6.5h2v5H11v3"/><rect x="9.5" y="14.5" width="3" height="6" rx="1"/></symbol><symbol id="i-insp" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 13l2 2 4-4"/></symbol><symbol id="i-pc" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4M4 16h16M4 16v2h3v-2M17 16v2h3v-2"/><circle cx="8" cy="13" r=".8"/><circle cx="16" cy="13" r=".8"/></symbol><symbol id="i-l-oleo" viewBox="0 0 24 24"><path d="M3 11h11l3-3h4M7 11V8h4v3M5 11l1 7h10l1-7"/><path d="M20 12c1 1.5 1 2.5 0 3.5-1-1-1-2 0-3.5z"/></symbol><symbol id="i-l-temp" viewBox="0 0 24 24"><path d="M9 4a2 2 0 0 1 4 0v8a4 4 0 1 1-4 0z"/><path d="M16 8h4M16 12h4M16 16h4"/></symbol><symbol id="i-l-trav" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 9.5v3M12 15h.01M5 8a8 8 0 0 0 0 8M19 8a8 8 0 0 1 0 8"/></symbol><symbol id="i-l-bat" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5h3v2M14 7V5h3v2M8 13h4M10 11v2M10 13v2M15 13h3"/></symbol><symbol id="i-l-motor" viewBox="0 0 24 24"><path d="M7 9h3l1-2h3l1 2h2l2 2v5l-2 2H8l-2-2v-2H3v-3h3V9zM20 11v4"/></symbol><symbol id="i-l-abs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M4 7a9 9 0 0 0 0 10M20 7a9 9 0 0 1 0 10"/><text x="12" y="14.2" text-anchor="middle" font-size="6" font-weight="800" fill="currentColor" stroke="none" font-family="Arial,sans-serif">ABS</text></symbol><symbol id="i-l-pneu" viewBox="0 0 24 24"><path d="M6 19c-2-3-2-10 1-13h10c3 3 3 10 1 13z"/><path d="M12 9v4M12 15.5h.01"/></symbol><symbol id="i-l-air" viewBox="0 0 24 24"><circle cx="9" cy="5.5" r="2"/><path d="M9 8.5c-2 0-3 1-3 3v3h4l3 3"/><circle cx="16.5" cy="12.5" r="4.5"/></symbol></svg>
+<header><div class="w">
+<a class="logo" href="#/inicio"><i></i>Auto Buguia</a>
+<button id="bg" onclick="document.getElementById('nv').classList.toggle('open')" aria-label="Menu">Menu</button>
+<nav id="nv">
+<a href="#/inicio" data-n="inicio">Início</a><a href="#/sobre" data-n="sobre">Sobre</a>
+<span class="dd"><a href="#/servicos" data-n="servicos">Serviços ▾</a><div><a href="#/servicos/s-mec"><svg class="ic"><use href="#i-mec"/></svg>Mecânica geral</a><a href="#/servicos/s-dia"><svg class="ic"><use href="#i-dia"/></svg>Diagnóstico eletrónico</a><a href="#/servicos/s-gpl"><svg class="ic"><use href="#i-gpl"/></svg>GPL</a><a href="#/servicos/s-gas"><svg class="ic"><use href="#i-gas"/></svg>Gases e consumos</a><a href="#/servicos/s-pneu"><svg class="ic"><use href="#i-pn"/></svg>Pneus e alinhamento</a><a href="#/servicos/s-cx"><svg class="ic"><use href="#i-cx"/></svg>Caixas automáticas</a><a href="#/servicos/s-cha"><svg class="ic"><use href="#i-cha"/></svg>Chaparia e pintura</a><a href="#/servicos/s-insp"><svg class="ic"><use href="#i-insp"/></svg>Preparação para inspeção</a></div></span>
+<a href="#/gpl" data-n="gpl">GPL</a><a href="#/viaturas" data-n="viaturas">Viaturas</a><a href="#/campanhas" data-n="campanhas">Campanhas</a><a href="#/contactos" data-n="contactos">Contactos</a>
+<a class="btn r" href="#/contactos" style="border-bottom:2px solid var(--red);padding:9px 14px">Pedir orçamento</a>
+</nav></div></header>
+
+<main>
+<!-- INÍCIO -->
+<div data-p="inicio">
+<div class="hero"><div class="w">
+<div><h1>O seu carro em boas mãos. A sua carteira também.</h1>
+<p class="lead">Oficina multimarcas em Jesufrei, Vila Nova de Famalicão. Mecânica, diagnóstico eletrónico e conversão a GPL.</p>
+<div class="cta"><a class="btn r" href="#/contactos">Pedir orçamento</a><a class="btn l" href="#/gpl">Ver poupança com GPL</a></div></div>
+<div class="clu"><h3>Que luz acendeu no painel?</h3>
+<div class="lights" id="lts"><button class="rd" data-k="oleo" aria-label="Óleo"><svg class="ic"><use href="#i-l-oleo"/></svg>Óleo</button><button class="rd" data-k="temp" aria-label="Temperatura"><svg class="ic"><use href="#i-l-temp"/></svg>Temperatura</button><button class="rd" data-k="trav" aria-label="Travões"><svg class="ic"><use href="#i-l-trav"/></svg>Travões</button><button class="rd" data-k="bat" aria-label="Bateria"><svg class="ic"><use href="#i-l-bat"/></svg>Bateria</button><button class="" data-k="motor" aria-label="Motor"><svg class="ic"><use href="#i-l-motor"/></svg>Motor</button><button class="" data-k="abs" aria-label="ABS"><svg class="ic"><use href="#i-l-abs"/></svg>ABS</button><button class="" data-k="pneu" aria-label="Pneus"><svg class="ic"><use href="#i-l-pneu"/></svg>Pneus</button><button class="rd" data-k="air" aria-label="Airbag"><svg class="ic"><use href="#i-l-air"/></svg>Airbag</button></div>
+<div id="lt">Toque numa luz para ver o que pode significar. Indicações gerais: confirme no manual do carro.</div></div>
+</div></div>
+<section class="pg"><div class="w"><h2>Tudo o que o seu carro precisa</h2><p class="mu">Seis áreas, uma só oficina.</p>
+<div class="grid">
+<div class="card"><b class="ib"><svg class="ic"><use href="#i-mec"/></svg></b><h3>Mecânica geral</h3><p>Todas as marcas, da revisão à reparação.</p><a href="#/servicos/s-mec">Ver mais</a></div>
+<div class="card"><b class="ib"><svg class="ic"><use href="#i-gpl"/></svg></b><h3>Conversão a GPL</h3><p>Transformação e reparação de sistemas GPL.</p><a href="#/servicos/s-gpl">Ver mais</a></div>
+<div class="card"><b class="ib"><svg class="ic"><use href="#i-cha"/></svg></b><h3>Chaparia e pintura</h3><p>Carroçaria recuperada e pintura.</p><a href="#/servicos/s-cha">Ver mais</a></div>
+<div class="card"><b class="ib"><svg class="ic"><use href="#i-pn"/></svg></b><h3>Pneus e alinhamento</h3><p>Pneus e direção alinhada.</p><a href="#/servicos/s-pneu">Ver mais</a></div>
+<div class="card"><b class="ib"><svg class="ic"><use href="#i-cx"/></svg></b><h3>Caixas automáticas</h3><p>Reparação de caixas automáticas.</p><a href="#/servicos/s-cx">Ver mais</a></div>
+<div class="card"><b class="ib"><svg class="ic"><use href="#i-insp"/></svg></b><h3>Inspeção periódica</h3><p>Preparamos o carro antes de ir à inspeção.</p><a href="#/servicos/s-insp">Ver mais</a></div>
+</div></div></section>
+<section class="pg alt"><div class="w"><h2>Como funciona</h2>
+<div class="steps"><div><h3>Pede o orçamento</h3><p class="mu">Pelo site, WhatsApp ou telefone.</p></div><div><h3>Diagnóstico</h3><p class="mu">Vemos o carro e explicamos o problema.</p></div><div><h3>Aprova o preço</h3><p class="mu">Só avançamos com a sua autorização.</p></div><div><h3>Recolhe o carro</h3><p class="mu">Avisamos quando estiver pronto.</p></div></div></div></section>
+<div class="band"><div class="w"><div><h2 style="margin:0">Combustível caro? Veja quanto poupa com GPL.</h2></div><a class="btn l" href="#/gpl">Abrir calculadora</a></div></div>
+</div>
+
+<!-- SOBRE -->
+<section class="pg" data-p="sobre" hidden><div class="w two"><div><h2>Sobre a Auto Buguia</h2>
+<p>A Auto Buguia – Manutenção e Reparação de Veículos, Lda. é uma oficina multimarcas na Rua Padre Manuel Costa Rego, em Jesufrei, concelho de Vila Nova de Famalicão.</p>
+<p>Fazemos mecânica geral, diagnóstico eletrónico, pneus, alinhamento, caixas automáticas, chaparia e pintura. Somos especialistas na transformação e reparação de veículos a GPL e vendemos peças e viaturas novas e usadas.</p>
+<p class="note"><span class="ph">[Adicionar: anos de atividade, equipa e fotos da oficina]</span></p></div>
+<div class="card"><figure class="im" data-src="fotos/oficina.jpg" data-alt="Oficina Auto Buguia" style="color:var(--red)"><svg viewBox="0 0 320 180"><use href="#car"/></svg></figure><h3>Oficina para todas as marcas</h3><p>Trabalhamos com várias marcas, sem obrigar a ir à marca.</p><br><h3>Orçamento antes da obra</h3><p>Explicamos o que é preciso e só avançamos com a sua aprovação.</p></div></div></section>
+
+<!-- SERVIÇOS -->
+<section class="pg" data-p="servicos" hidden><div class="w"><h2>Serviços</h2><p class="mu">Tudo para o seu carro num só sítio.</p><div class="grid sv"><article class="card" id="s-mec"><b class="ib"><svg class="ic"><use href="#i-mec"/></svg></b><h3>Mecânica geral</h3><p>Manutenção e reparação de várias marcas, da revisão à avaria.</p><a href="#/contactos">Pedir orçamento →</a></article><article class="card" id="s-dia"><b class="ib"><svg class="ic"><use href="#i-dia"/></svg></b><h3>Diagnóstico eletrónico</h3><p>Leitura de avarias e luzes no painel para encontrar a causa.</p><a href="#/contactos">Pedir diagnóstico →</a></article><article class="card g" id="s-gpl"><b class="ib"><svg class="ic"><use href="#i-gpl"/></svg></b><h3>GPL</h3><p>Transformação de veículos para GPL e reparação de sistemas já instalados.</p><a href="#/gpl">Ver GPL e poupança →</a></article><article class="card" id="s-gas"><b class="ib"><svg class="ic"><use href="#i-gas"/></svg></b><h3>Gases e consumos</h3><p>Análise de gases de escape e verificação de consumos.</p><a href="#/contactos">Pedir orçamento →</a></article><article class="card" id="s-pneu"><b class="ib"><svg class="ic"><use href="#i-pn"/></svg></b><h3>Pneus e alinhamento</h3><p>Serviço de pneus e alinhamento de direção.</p><a href="#/contactos">Pedir orçamento →</a></article><article class="card" id="s-cx"><b class="ib"><svg class="ic"><use href="#i-cx"/></svg></b><h3>Caixas automáticas</h3><p>Reparação de caixas automáticas.</p><a href="#/contactos">Pedir orçamento →</a></article><article class="card" id="s-cha"><b class="ib"><svg class="ic"><use href="#i-cha"/></svg></b><h3>Chaparia e pintura</h3><p>Reparação de carroçaria e pintura automóvel.</p><a href="#/contactos">Pedir orçamento →</a></article><article class="card" id="s-insp"><b class="ib"><svg class="ic"><use href="#i-insp"/></svg></b><h3>Preparação para inspeção</h3><p>Verificamos o carro antes da inspeção periódica.</p><a href="#/contactos">Pedir orçamento →</a></article><article class="card" id="s-pc"><b class="ib"><svg class="ic"><use href="#i-pc"/></svg></b><h3>Peças e acessórios</h3><p>Peças e acessórios para automóveis.</p><a href="#/contactos">Perguntar por uma peça →</a></article><article class="card" id="s-v"><b class="ib"><svg class="ic"><use href="#i-car"/></svg></b><h3>Compra e venda de viaturas</h3><p>Compramos e vendemos viaturas.</p><a href="#/viaturas">Ver viaturas →</a></article></div></div></section>
+
+<!-- GPL -->
+<div data-p="gpl" hidden><section class="pg gpl"><div class="w two"><div>
+<figure class="im" data-src="fotos/gpl.jpg" data-alt="Instalação de GPL na Auto Buguia" style="color:var(--blueink);background:var(--surf)"><svg viewBox="0 0 320 180"><use href="#car"/><path d="M262 6c-10 16-20 24-20 38a20 20 0 0 0 40 0c0-10-8-18-12-26-2 6-5 8-8 6 2-6 2-12 0-18z" fill="#1E6BFF"/><path d="M262 30c-5 8-9 12-9 18a9 9 0 0 0 18 0c0-6-5-10-9-18z" fill="#fff" opacity=".85"/></svg></figure>
+<h2>Combustível caro? Mude para GPL.</h2>
+<p>O GPL costuma custar menos por litro do que a gasolina. Gasta-se mais litros aos 100 km, mas a conta mensal tende a baixar, sobretudo para quem faz muitos quilómetros.</p>
+<ul class="k"><li>Transformação de veículos para GPL</li><li>Reparação de sistemas GPL já instalados</li><li>Análise de gases de escape e consumos</li></ul>
+<p class="note">Nem todos os motores são adequados. Avaliamos o seu carro antes de recomendar.</p>
+<p><button class="btn" style="border-color:var(--blueink);color:var(--blueink)" onclick="openBot('g')">Perguntar sobre GPL</button></p></div>
+<div class="calc"><h3>Quanto poderia poupar?</h3>
+<div class="r2"><label>Km por mês<input id="km" type="number" inputmode="decimal" value="1500"></label><label>Consumo (L/100 km)<input id="cg" type="number" inputmode="decimal" value="7" step=".1"></label>
+<label>Gasolina (€/L)<input id="pg" type="number" inputmode="decimal" value="1.85" step=".01"></label><label>GPL (€/L)<input id="pl" type="number" inputmode="decimal" value="0.85" step=".01"></label></div>
+<label>Consumo extra com GPL (%)<input id="ex" type="number" inputmode="decimal" value="20"></label>
+<div class="bars" aria-hidden="true"><div><span>Gasolina</span><i id="b1" style="background:var(--red)"></i></div><div><span>GPL</span><i id="b2" style="background:var(--blue)"></i></div></div>
+<div class="res" aria-live="polite"><div><span>Gasolina por mês</span><b id="r1"></b></div><div><span>GPL por mês</span><b id="r2"></b></div><span class="big" id="r3"></span><div><span>Por ano</span><b id="r4"></b></div></div>
+<p class="note">Valores de exemplo. Use os preços da bomba e o consumo do seu carro.</p></div></div></section>
+<section class="pg"><div class="w"><h2>Porquê passar a GPL</h2><div class="grid why">
+<div class="card"><b class="bd">€</b><h3>Gasta menos por km</h3><p>O GPL costuma custar menos por litro. Faça as contas na calculadora.</p></div>
+<div class="card"><b class="bd">2×</b><h3>Mais autonomia</h3><p>O carro mantém o depósito de gasolina e ganha o de GPL.</p></div>
+<div class="card"><b class="bd">=</b><h3>O mesmo carro</h3><p>Muda-se o sistema de alimentação, não o carro. Avaliamos o seu antes.</p></div></div></div></section>
+<section class="pg alt"><div class="w"><h2>Perguntas frequentes</h2>
+<details><summary>Posso converter qualquer carro a gasolina?</summary><p>Nem todos. Vemos o motor e o modelo antes de aconselhar.</p></details>
+<details><summary>Quanto custa a conversão?</summary><p>Depende do carro. Peça um orçamento com marca, modelo e ano.</p></details>
+<details><summary>Já tenho GPL e o carro anda mal. O que fazer?</summary><p>Reparamos sistemas GPL já instalados. Marque uma verificação.</p></details>
+<p style="margin-top:20px"><a class="btn r" href="#/contactos">Pedir orçamento GPL</a></p></div></section></div>
+
+<!-- VIATURAS -->
+<section class="pg" data-p="viaturas" hidden><div class="w"><h2>Viaturas à venda</h2>
+<p class="mu">Viaturas à venda na Auto Buguia. <span class="ph">[Exemplos: edite a lista CARS no código]</span></p>
+<div class="chips" id="chips"><button class="on" data-f="">Todos</button><button data-f="GPL">GPL</button><button data-f="Gasolina">Gasolina</button><button data-f="Diesel">Diesel</button></div>
+<div class="grid" id="cars"></div>
+<div class="band" style="margin-top:36px;border-radius:4px"><div class="w"><div><h3 style="margin:0">Quer vender o seu carro?</h3><p style="margin:4px 0 0">Fale connosco e dizemos-lhe o que podemos fazer.</p></div><button class="btn l" onclick="openBot('v')">Falar connosco</button></div></div></div></section>
+
+<!-- CAMPANHAS -->
+<section class="pg" data-p="campanhas" hidden><div class="w"><h2>Campanhas</h2><p class="mu"><span class="ph">[Exemplos: a oficina define as campanhas e os preços]</span></p>
+<div class="grid"><div class="card"><h3>Avaliação GPL</h3><p>Verificamos se o seu carro pode passar a GPL.</p></div><div class="card"><h3>Revisão de verão ou inverno</h3><p>Pacote de verificação de líquidos, travões e pneus.</p></div><div class="card"><h3>Pré-inspeção</h3><p>Verificação antes da inspeção periódica.</p></div></div></div></section>
+
+<!-- CONTACTOS -->
+<section class="pg" data-p="contactos" hidden><div class="w two"><div><h2>Pedir orçamento</h2><p class="mu">Preencha e abrimos o WhatsApp com a mensagem pronta a enviar.</p>
+<form class="fm" id="fm" onsubmit="return sendQ(event)"><div class="r2"><label>Nome<input id="fn" required></label><label>Telefone<input id="ft" type="tel" required></label>
+<label>Marca<input id="fb"></label><label>Modelo e ano<input id="fy"></label></div>
+<label>Assunto<select id="fa"><option>Revisão</option><option>Reparação mecânica ou elétrica</option><option>Conversão ou reparação GPL</option><option>Chaparia ou pintura</option><option>Pneus ou alinhamento</option><option>Outro</option></select></label>
+<label>Descreva o problema<textarea id="fd" rows="3"></textarea></label><button class="btn r" type="submit">Enviar pelo WhatsApp</button></form></div>
+<div><h2>Onde estamos</h2><dl><dt>Morada</dt><dd>Rua Padre Manuel Costa Rego, 389<br>4770-160 Jesufrei, Vila Nova de Famalicão<br><a href="https://www.google.com/maps/search/?api=1&query=41.457545,-8.503261" target="_blank" rel="noopener">Ver no mapa</a></dd>
+<dt>Telefone</dt><dd><a href="tel:+351252911243">252 911 243</a></dd><dt>Horário</dt><dd>Sábado até às 13:00 · <span class="ph">[confirmar segunda a sexta]</span></dd></dl></div></div></section>
+</main>
+
+<footer><div class="w"><div><b>Auto Buguia</b><p>Manutenção e Reparação de Veículos, Lda.<br>Jesufrei, Vila Nova de Famalicão</p></div>
+<div><b>Páginas</b><a href="#/sobre">Sobre</a><a href="#/servicos">Serviços</a><a href="#/gpl">GPL</a><a href="#/viaturas">Viaturas</a><a href="#/campanhas">Campanhas</a></div>
+<div><b>Contactos</b><a href="tel:+351252911243">252 911 243</a><a href="#/contactos">Pedir orçamento</a><a href="https://www.livroreclamacoes.pt/inicio" target="_blank" rel="noopener">Livro de Reclamações</a></div></div></footer>
+
+<button id="fab" onclick="openBot()" aria-label="Abrir chat">💬 WhatsApp</button>
+<div id="bot" role="dialog" aria-label="Assistente"><div class="bh"><span>Assistente Auto Buguia (demo)</span><button onclick="closeBot()" aria-label="Fechar">×</button></div><div id="msgs"></div><div id="qr"></div></div>
+
+<script>
+var WA="351000000000"; // número de WhatsApp da oficina (com 351, sem +)
+function $(i){return document.getElementById(i)}
+function route(){var h=location.hash.replace(/^#\/?/,"")||"inicio",a=h.split("/"),p=a[0];
+ if(!document.querySelector('[data-p="'+p+'"]'))p="inicio";
+ document.querySelectorAll("[data-p]").forEach(function(e){e.hidden=e.dataset.p!==p});
+ document.querySelectorAll("[data-n]").forEach(function(e){e.classList.toggle("on",e.dataset.n===p)});
+ $("nv").classList.remove("open");var d=a[1]&&$(a[1]);document.querySelectorAll(".hl").forEach(function(x){x.classList.remove("hl")});if(d){d.classList.add("hl");d.scrollIntoView()}else scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+var L={oleo:["Pressão do óleo","Pare já","r","Pode haver pouca pressão de óleo. Pare em segurança e não continue a conduzir."],
+temp:["Temperatura do motor","Pare já","r","O motor pode estar a aquecer demais. Pare, deixe arrefecer e não abra o depósito a quente."],
+trav:["Travões","Não adie","r","Pode ser nível baixo do líquido ou desgaste. Mande verificar antes de voltar a circular."],
+bat:["Bateria / carga","Verifique","r","Pode haver falha na bateria ou no alternador. Fazemos o teste."],
+motor:["Motor (injeção)","Verifique em breve","a","O carro detetou uma falha. Um diagnóstico eletrónico encontra a causa."],
+abs:["ABS","Verifique em breve","a","O ABS tem uma anomalia. Os travões normais costumam funcionar, mas sem o apoio do ABS."],
+pneu:["Pressão dos pneus","Verifique em breve","a","Um ou mais pneus podem ter pressão baixa. Verifique a pressão e procure furos."],
+air:["Airbags","Verifique em breve","a","Há uma anomalia no sistema de airbags, que pode não atuar num acidente. Mande verificar."]};
+$("lts").onclick=function(e){var b=e.target.closest("button");if(!b)return;var x=L[b.dataset.k];
+ [].forEach.call($("lts").children,function(c){c.classList.toggle("on",c===b)});
+ $("lt").innerHTML='<b></b><span class="chip c'+x[2]+'"></span><p></p><a class="btn r" href="#/contactos">Pedir diagnóstico</a>';
+ var n=$("lt").children;n[0].textContent=x[0];n[1].textContent=x[1];n[2].textContent=x[3]};
+function eur(n){return isFinite(n)?n.toLocaleString("pt-PT",{style:"currency",currency:"EUR"}):"–"}
+function calc(){var km=+$("km").value,cg=+$("cg").value,pg=+$("pg").value,pl=+$("pl").value,ex=+$("ex").value;
+ var g=km*cg/100*pg,l=km*cg/100*(1+ex/100)*pl,s=g-l;$("r1").textContent=eur(g);$("r2").textContent=eur(l);
+ $("r3").textContent=(s>=0?"Poupa ":"Paga mais ")+eur(Math.abs(s))+"/mês";$("r4").textContent=eur(s*12);var m=Math.max(g,l)||1;$("b1").style.width=g/m*100+"%";$("b2").style.width=l/m*100+"%"}
+["km","cg","pg","pl","ex"].forEach(function(i){$(i).addEventListener("input",calc)});calc();
+function sendQ(e){e.preventDefault();var t="Olá! Pedido de orçamento.\nNome: "+$("fn").value+"\nTelefone: "+$("ft").value+"\nCarro: "+$("fb").value+" "+$("fy").value+"\nAssunto: "+$("fa").value+"\n"+$("fd").value;
+ window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank");return false}
+function ld(f){if(!f.dataset.src)return;var i=new Image();i.alt=f.dataset.alt||"";i.onload=function(){f.appendChild(i)};i.src=f.dataset.src}
+var CARS=[
+{n:"[Marca Modelo]",y:"[Ano]",km:"[km]",c:"Gasolina + GPL",p:"[Preço] €",img:"fotos/carro1.jpg"},
+{n:"[Marca Modelo]",y:"[Ano]",km:"[km]",c:"Diesel",p:"[Preço] €",img:"fotos/carro2.jpg"},
+{n:"[Marca Modelo]",y:"[Ano]",km:"[km]",c:"Gasolina",p:"[Preço] €",img:"fotos/carro3.jpg"}];
+function cars(f){$("cars").innerHTML="";CARS.filter(function(c){return !f||c.c.indexOf(f)>-1}).forEach(function(c){
+ var d=document.createElement("div");d.className="card car";
+ d.innerHTML="<figure class='im' style='color:var(--mute)'><svg viewBox='0 0 320 180'><use href='#car'/></svg></figure><h3></h3><div class='sp'></div><div class='pr'></div>";
+ d.children[0].dataset.src=c.img||"";d.children[0].dataset.alt=c.n;ld(d.children[0]);
+ d.children[1].textContent=c.n;d.children[3].textContent=c.p;
+ [c.y,c.km+" km",c.c].forEach(function(t,i){var s=document.createElement("span");s.textContent=t;if(i==2&&t.indexOf("GPL")>-1)s.className="g";d.children[2].appendChild(s)});
+ var a=document.createElement("a");a.className="btn r";a.target="_blank";a.rel="noopener";a.textContent="Tenho interesse";
+ a.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Olá! Tenho interesse no "+c.n+" ("+c.y+"). Ainda está disponível?");d.appendChild(a);$("cars").appendChild(d)})}
+$("chips").onclick=function(e){var f=e.target.dataset&&e.target.dataset.f;if(f===undefined)return;[].forEach.call($("chips").children,function(b){b.classList.toggle("on",b===e.target)});cars(f)};cars("");
+document.querySelectorAll(".im").forEach(ld);
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll(".card,.steps>div").forEach(function(e){e.classList.add("rv");io.observe(e)})}
+var F={v:{t:"Diga-nos qual a viatura que lhe interessa, ou o carro que quer vender (marca, modelo, ano e km).",w:"Olá! Gostaria de falar sobre viaturas. Interesse em comprar/vender: ..."},s:{t:"Olá! Em que posso ajudar?",o:[["Orçamento","o"],["Marcar revisão","r"],["GPL","g"],["Viaturas","v"],["Morada e telefone","i"]]},
+o:{t:"Diga-nos marca, modelo, ano e o problema. Pode enviar fotos no WhatsApp.",w:"Olá! Gostaria de um orçamento. Carro: ... Problema: ..."},
+r:{t:"Diga-nos o modelo, os km e o dia que lhe convém.",w:"Olá! Gostaria de marcar uma revisão. Carro: ... Km: ... Dia: ..."},
+g:{t:"Quer converter o carro a GPL ou reparar um sistema GPL?",o:[["Converter","g1"],["Reparar","g2"],["Voltar","s"]]},
+g1:{t:"Precisamos de marca, modelo, ano, motor e km por mês.",w:"Olá! Quero saber se o meu carro pode passar a GPL. Carro: ... Motor: ... Km/mês: ..."},
+g2:{t:"Diga-nos o modelo e o problema do sistema GPL.",w:"Olá! O meu sistema GPL precisa de reparação. Carro: ... Problema: ..."},
+i:{t:"Rua Padre Manuel Costa Rego, 389, Jesufrei (Vila Nova de Famalicão). Telefone 252 911 243.",o:[["Voltar","s"]]}};
+function say(c,t){var d=document.createElement("div");d.className="m "+c;d.textContent=t;$("msgs").appendChild(d);$("msgs").scrollTop=1e9}
+function go(k,l){if(l)say("u",l);var s=F[k];setTimeout(function(){say("b",s.t);var q=$("qr");q.innerHTML="";
+ (s.o||[]).forEach(function(o){var b=document.createElement("button");b.textContent=o[0];b.onclick=function(){go(o[1],o[0])};q.appendChild(b)});
+ if(s.w){var a=document.createElement("a");a.target="_blank";a.rel="noopener";a.textContent="Continuar no WhatsApp";a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(s.w);q.appendChild(a)}},300)}
+var st=0;function openBot(k){$("bot").classList.add("open");$("fab").style.display="none";if(!st){st=1;go(k||"s")}else if(k)go(k)}
+function closeBot(){$("bot").classList.remove("open");$("fab").style.display="block"}
+</script>
+</body>
+</html>
